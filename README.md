@@ -109,6 +109,8 @@ paralelo; el reporte usa una sola consulta agregada; el historial lee registros 
 catálogo en paralelo; la importación reutiliza el catálogo con una sola lectura y
 hace inserciones en lote. La búsqueda y el filtrado se resuelven en memoria.
 
+> Para una evaluación detallada de la arquitectura, patrones y estado de optimización, consulta la [Revisión Arquitectónica (ARCHITECTURE_REVIEW.md)](ARCHITECTURE_REVIEW.md).
+
 ## Estructura del proyecto
 
 ```
