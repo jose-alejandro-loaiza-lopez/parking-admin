@@ -1,7 +1,20 @@
-import 'package:flutter/material.dart';
-import 'app.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() {
+import 'app.dart';
+import 'core/di/app_dependencies.dart';
+import 'presentation/controllers/theme_controller.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ParkingApp());
+
+  final dependencies = AppDependencies.production();
+  final themeController = ThemeController(dependencies.themeRepository);
+  await themeController.initialize();
+
+  runApp(
+    ParkingApp(
+      dependencies: dependencies,
+      themeController: themeController,
+    ),
+  );
 }
